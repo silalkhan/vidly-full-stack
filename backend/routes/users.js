@@ -18,7 +18,9 @@ router.post("/", async (req, res) => {
   if (error) return res.status(400).send(error.details[0].message);
 
   if (req.body.isAdmin !== undefined) {
-    return res.status(400).send("Admin privileges cannot be assigned on registration.");
+    return res
+      .status(400)
+      .send("Admin privileges cannot be assigned on registration.");
   }
 
   let user = await User.findOne({ email: req.body.email });
